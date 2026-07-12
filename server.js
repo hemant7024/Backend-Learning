@@ -34,28 +34,27 @@ app.get("/hemant", (req, res) => {
 });
 
 app.get("/login", (req, res) => {
-  res.cookie("user", JSON.stringify({
-    name:"Hemant",
-    role:"Student",
-    location:"Jhansi"
-    
-  }))
+  res.cookie(
+    "user",
+    JSON.stringify({
+      name: "Hemant",
+      role: "Student",
+      location: "Jhansi",
+    }),
+  );
 
-  res.send("logged in")
-})
+  res.send("logged in");
+});
 
 app.get("/logout", (req, res) => {
   res.clearCookie("user");
-  res.send("log out")
-})
+  res.send("log out");
+});
 
 app.get("/profile", (req, res) => {
   console.log(req.cookies.user);
-  res.send(req.cookies.user)
-  
-})
-
-
+  res.send(req.cookies.user);
+});
 
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
